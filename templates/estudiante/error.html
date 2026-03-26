@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error en el Registro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estudiante/style.css') }}">
+</head>
+<body>
+    <div class="card error-card">
+        <img src="{{ url_for('static', filename='img/logo-funlam-2.png') }}" alt="Logo Universidad" class="mx-auto h-16 w-auto mb-6">
+
+        <div class="icon-container error">
+            <img src="{{ url_for('static', filename='img/lucho2.png') }}" alt="Logo Universidad" class="mx-auto h-60 w-auto mb-6">
+        </div>
+        <!-- Título actualizado con la nueva clase de estilo -->
+        <h1 class="card-title"><strong>¡¡Error en el Registro!!</strong></h1>
+        <p class="text-gray-400 bg-gray-900/50 p-4 rounded-lg my-6 text-lg"> <!-- Texto de error más grande -->
+            {{ error_message }}
+        </p>
+        <p class="footer-text">Por favor, inténtalo de nuevo o contacta al docente.</p>
+    </div>
+</body>
+</html>

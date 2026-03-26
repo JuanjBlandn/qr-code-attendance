@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Identidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estudiante/style.css') }}">
+</head>
+<body>
+    <div class="card verification-card">
+        <img src="{{ url_for('static', filename='img/logo-funlam-2.png') }}" alt="Logo Universidad" class="mx-auto h-16 w-auto mb-6">
+        
+        <!-- Textos actualizados con las nuevas clases de estilo -->
+        <h1 class="card-title"><strong>Verificación de Identidad</strong></h1>
+        <p class="card-subtitle">Ingresa tu nombre completo para continuar.</p>
+        
+        <form action="/api/asistencia/verificar" method="POST" class="w-full space-y-6"> <!-- Más espacio entre elementos -->
+            <input type="hidden" name="payload" value="{{ payload }}">
+            <div>
+                <label for="student_name" class="sr-only">Nombre Completo</label>
+                <input type="text" id="student_name" name="student_name" class="input-field" placeholder="(Con tíldes y mayúsculas)" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Verificar y Registrar</button>
+        </form>
+    </div>
+</body>
+</html>

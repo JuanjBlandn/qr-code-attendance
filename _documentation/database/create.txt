@@ -1,0 +1,36 @@
+-- Almacenar estudiantes
+CREATE TABLE estudiantes(
+    id SERIAL PRIMARY KEY,
+    nombre_completo VARCHAR(150) NOT NULL UNIQUE,
+    codigo_est VARCHAR(50) NOT NULL UNIQUE
+);
+
+
+-- Almacenar materias
+CREATE TABLE materias(
+    id SERIAL PRIMARY KEY,
+    nombre_materia VARCHAR(150) NOT NULL,
+    codigo_materia VARCHAR(20) NOT NULL,
+    grupo VARCHAR(10) NOT NULL,
+    UNIQUE(codigo_materia, grupo) -- Que no haya 2 grupos iguales para la misma materia
+);
+
+
+-- Registro de inscripciones (qué estudiante está en qué materia)
+CREATE TABLE inscripciones(
+    estudiante_id INTEGER NOT NULL REFERENCES estudiantes(id),
+    materia_id INTEGER NOT NULL REFERENCES materias(id),
+    PRIMARY KEY (estudiante_id, materia_id) -- Un estudiante solo está inscrito una vez en una materia/grupo
+);
+
+
+-- Tabla para registrar las asistencias reales
+CREATE TABLE asistencias(
+    id SERIAL PRIMARY KEY,
+    session_id VARCHAR(100) NOT NULL,
+    estudiante_id INTEGER NOT NULL REFERENCES estudiantes(id),
+    materia_id INTEGER NOT NULL REFERENCES materias(id),
+    timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    ip_address VARCHAR(45),
+    UNIQUE(session_id, estudiante_id) -- Un estudiante solo puede registrarse una vez por sesión de QR
+);

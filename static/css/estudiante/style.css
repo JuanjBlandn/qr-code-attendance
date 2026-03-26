@@ -1,0 +1,63 @@
+/* Importar una fuente más profesional */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+body {
+    background-color: #1f2937;
+    font-family: 'Poppins', sans-serif;
+    @apply min-h-screen flex items-center justify-center p-4;
+}
+
+.card {
+    @apply bg-gray-800 text-gray-200 rounded-2xl shadow-2xl p-6 sm:p-8 w-full max-w-md text-center flex flex-col items-center;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.success-card { border-color: #007a98; color: white; }
+.error-card { border-color: #f19800; color: white; }
+.verification-card { border-color: #f19800; color: white; }
+
+.icon-container {
+    @apply w-20 h-20 rounded-full mb-5 flex items-center justify-center;
+    
+}
+.icon-container.success { background-color: rgba(0, 122, 152, 0.2); }
+.icon-container.error { background-color: rgba(241, 152, 0, 0.2); }
+
+.icon-container svg { @apply w-12 h-12; }
+.icon-container.success svg { color: #00b4d8; }
+.icon-container.error svg { color: #f19800; }
+
+.card-title {
+    @apply text-3xl sm:text-4xl font-bold text-white mb-2; /* Más grande y con margen inferior */
+}
+
+.card-subtitle {
+    @apply text-lg text-gray-400 mb-8; /* Más grande y con más margen inferior */
+}
+
+.details {
+    @apply text-left bg-gray-900/50 p-4 rounded-lg my-6 text-base w-full; /* Texto más grande */
+}
+.details p { @apply border-b border-gray-700 py-3; } /* Más espaciado vertical */
+.details p:last-child { @apply border-b-0; }
+
+.footer-text { @apply text-gray-500 text-sm mt-6; }
+
+.input-field {
+    @apply w-full p-4 bg-gray-700 border-2 border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition text-center text-lg; /* Padding y texto más grandes */
+    color: black;
+}
+
+.btn {
+    @apply w-full font-bold py-4 px-4 rounded-lg transition transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800; /* Padding vertical más grande */
+}
+.btn-primary {
+    background-color: #007a98;
+    color: white;
+    @apply focus:ring-teal-500;
+}

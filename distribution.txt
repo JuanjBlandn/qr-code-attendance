@@ -1,0 +1,71 @@
+QR's/
+│
+├── 📄 config.py # Configuración general (Singleton)
+├── 📄 database.py # Configuración de SQLAlchemy
+├── 📄 generate_key.py # Utilidad para generar claves Fernet
+├── 📄 main.py # Punto de entrada de la aplicación Flask
+├── 📄 requirements.txt # Dependencias del proyecto
+│
+├── 📁 pycache/ # Cache de Python (generado automáticamente)
+│
+├── 📁 _documentation/ # Documentación del proyecto
+│ └── 📁 database/
+│ ├── 📄 create.txt # Script SQL para crear las tablas
+│ └── 📄 insert_example.txt # Script SQL con datos de ejemplo
+│
+├── 📁 controllers/ # Capa de Controladores (Endpoints)
+│ ├── 📄 attendance_controller.py # Endpoints de asistencia y QR
+│ └── 📁 pycache/
+│
+├── 📁 factories/ # Patrón Factory
+│ ├── 📄 qr_factory.py # Factory para generar códigos QR
+│ └── 📁 pycache/
+│
+├── 📁 models/ # Modelos de Datos
+│ ├── 📄 qr_payload.py # Modelo del payload del QR
+│ └── 📁 pycache/
+│
+├── 📁 repositories/ # Capa de Acceso a Datos
+│ ├── 📄 attendance_repository.py # Repositorio para operaciones en BD
+│ └── 📁 pycache/
+│
+├── 📁 services/ # Capa de Lógica de Negocio
+│ ├── 📄 notification_service.py # Servicio de notificaciones (Observer)
+│ ├── 📄 validation_service.py # Servicio de validación (Strategy)
+│ └── 📁 pycache/
+│
+├── 📁 strategies/ # Patrón Strategy (Validaciones)
+│ ├── 📄 validation_strategy.py # Interfaz abstracta
+│ ├── 📄 network_validation_strategy.py # Validación de red institucional
+│ ├── 📄 token_validation_strategy.py # Validación de vigencia del token
+│ └── 📁 pycache/
+│
+├── 📁 static/ # Archivos estáticos (Frontend)
+│ ├── 📁 css/
+│ │ ├── 📁 docente/
+│ │ │ └── 📄 style.css # Estilos para vista docente
+│ │ └── 📁 estudiante/
+│ │ └── 📄 style.css # Estilos para vista estudiante
+│ │
+│ ├── 📁 img/
+│ │ ├── 🖼️ logo-funlam.png # Logo institucional (docente)
+│ │ ├── 🖼️ logo-funlam-2.png # Logo institucional (estudiante)
+│ │ ├── 🖼️ among.gif # Animación de éxito
+│ │ └── 🖼️ si.jpg # Imagen de error
+│ │
+│ └── 📁 js/
+│ └── 📁 docente/
+│ └── 📄 app.js # Lógica frontend del docente
+│
+├── 📁 templates/ # Plantillas HTML (Jinja2)
+│ ├── 📁 docente/
+│ │ └── 📄 index.html # Panel de control del docente
+│ │
+│ └── 📁 estudiante/
+│ ├── 📄 verificacion.html # Formulario de verificación
+│ ├── 📄 exito.html # Confirmación de asistencia
+│ └── 📄 error.html # Pantalla de error
+│
+└── 📁 utils/ # Utilidades generales
+├── 📄 encryption.py # Funciones de cifrado/descifrado
+└── 📄 text_utils.py # Normalización de texto

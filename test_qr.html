@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR de Prueba - Asistencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        body { animation: fadeIn 0.5s ease-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+        <h1 class="text-3xl font-bold text-center mb-2 text-gray-800">QR de Prueba</h1>
+        <p class="text-center text-gray-500 mb-6">Arquitectura de Sistemas (IS024/G1)</p>
+        
+        <div class="flex justify-center mb-6">
+            <div class="p-4 bg-white border-4 border-gray-200 rounded-lg">
+                <img src="data:image/png;base64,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" alt="Código QR" class="w-96 h-96">
+            </div>
+        </div>
+        
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+            <h2 class="font-bold text-blue-900 mb-2">📋 Instrucciones:</h2>
+            <ol class="text-sm text-blue-800 space-y-1 list-decimal list-inside">
+                <li>Escanea este QR con tu celular</li>
+                <li>Ingresa tu nombre completo (con tildes)</li>
+                <li>Presiona "Verificar y Registrar"</li>
+                <li>Verás confirmación de asistencia</li>
+            </ol>
+        </div>
+        
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+            <h2 class="font-bold text-amber-900 mb-2">⏱️ Importante:</h2>
+            <p class="text-sm text-amber-800">Este QR es válido por <strong>70 segundos</strong>. Después expirará.</p>
+            <p class="text-xs text-amber-700 mt-2">Token: 568c78af-cdfa-4f26-90be-669b391e1207</p>
+        </div>
+        
+        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+            <h2 class="font-bold text-green-900 mb-2">✅ Estudiantes de prueba:</h2>
+            <ul class="text-sm text-green-800 space-y-1">
+                <li>• Juan José Blandón Castrillón</li>
+                <li>• Miguel Ángel Rodríguez Isaza</li>
+                <li>• Valentina Herrera Pérez</li>
+                <li>• Daniel Alejandro Valencia Rincón</li>
+                <li>• Camilo Andrés Moreno López</li>
+            </ul>
+        </div>
+        
+        <p class="text-center text-gray-500 text-xs mt-6">
+            <a href="http://192.168.0.20:5000/docente" class="text-blue-500 hover:underline">Para generar más QR, ve al panel docente →</a>
+        </p>
+    </div>
+</body>
+</html>

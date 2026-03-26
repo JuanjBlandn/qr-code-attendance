@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Docente - Asistencia QR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/docente/style.css') }}">
+    <!-- Definición de colores personalizados para Tailwind (opcional, pero recomendado) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-blue': '#007a98',
+              'brand-amber': '#f19800',
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+    
+    <!-- Contenedor para notificaciones flotantes -->
+    <div id="notification-container" class="fixed bottom-5 right-5 w-80 space-y-3 z-50"></div>
+
+    <div class="w-full max-w-lg bg-gray-800 rounded-2xl shadow-2xl p-8 space-y-6 border-t-4 border-brand-blue">
+        
+        <!-- Logo de la Universidad -->
+        <img src="{{ url_for('static', filename='img/logo-funlam.png') }}" alt="Logo Universidad" class="mx-auto h-40 w-auto">
+        
+        <div class="text-center">
+            <h1 class="text-3xl font-bold text-white">Control de Asistencia</h1>
+            <p class="text-gray-400">Plataforma Docente</p>
+        </div>
+
+        <div class="space-y-2">
+            <label for="materia-select" class="text-sm font-medium text-gray-300">Seleccione la materia y grupo:</label>
+            <select id="materia-select" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-brand-amber focus:border-brand-amber transition">
+                <option>Cargando materias...</option>
+            </select>
+        </div>
+
+        <button id="generate-btn" class="w-full bg-brand-blue text-white font-bold py-3 px-4 rounded-lg hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-brand-blue transition transform hover:scale-105 disabled:bg-gray-600">
+            Generar Código QR
+        </button>
+
+        <div id="qr-display" class="hidden flex flex-col items-center justify-center space-y-4 pt-6 border-t border-gray-700">
+            <div class="relative p-2 bg-white rounded-lg shadow-lg">
+                <img id="qr-image" src="" alt="Código QR" class="w-72 h-72 transition-opacity duration-500">
+            </div>
+            <div id="timer" class="flex items-center space-x-3 text-gray-400">
+                <div class="timer-ring-container relative w-20 h-20">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                        <circle class="text-gray-700" stroke-width="10" stroke="currentColor" fill="transparent" r="52" cx="60" cy="60"/>
+                        <circle id="timer-progress" class="text-brand-amber" stroke-width="10" stroke-linecap="round" stroke="currentColor" fill="transparent" r="52" cx="60" cy="60"/>
+                    </svg>
+                    <div id="timer-text" class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-white">--</div>
+                </div>
+            </div>
+            <p id="qr-status" class="text-sm text-center font-medium"></p>
+            
+            <!-- Botón de descarga (aparece cuando el QR expira) -->
+            <button id="export-btn" class="hidden w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-green-600 transition transform hover:scale-105 flex items-center justify-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+                <span>Descargar Reporte (.xlsx)</span>
+            </button>
+        </div>
+        
+        <div id="status-message" class="text-center text-red-400 font-medium"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/docente/app.js') }}"></script>
+</body>
+</html>

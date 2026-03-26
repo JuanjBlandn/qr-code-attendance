@@ -1,0 +1,32 @@
+/* Importar una fuente más profesional */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+body {
+    background-color: #202020; /* Color de fondo oscuro principal */
+    font-family: 'Poppins', sans-serif;
+}
+
+.notification-bubble .icon {
+    @apply h-3 w-3 text-green-400;
+    color: green;
+    height: 30px;
+}
+
+/* Estilos para las burbujas de notificación con el nuevo tema */
+.notification-bubble {
+    @apply bg-green-700 text-white p-4 rounded-lg shadow-lg flex items-center space-x-3 border-l-4 border-amber-400;
+    animation: fadeInSlideUp 0.5s ease-out forwards;
+    color: white;
+}
+
+/* Animación para las burbujas */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

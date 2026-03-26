@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistencia Registrada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estudiante/style.css') }}">
+</head>
+<body>
+    <div class="card success-card">
+        <img src="{{ url_for('static', filename='img/logo-funlam-2.png') }}" alt="Logo Universidad" class="mx-auto h-16 w-auto mb-6">
+        
+        <div class="icon-container success">
+            <img src="{{ url_for('static', filename='img/lucho.png') }}" alt="Logo Universidad" class="mx-auto h-40 w-auto mb-6">
+        </div>
+        <!-- Título actualizado con la nueva clase de estilo -->
+        <h1 class="card-title"><strong>¡Asistencia Registrada!</strong></h1>
+        <div class="details">
+            <p><strong>Materia:</strong> {{ materia_id }} - {{ grupo }}</p>
+            <p><strong>Estudiante:</strong> {{ student_id }}</p>
+        </div>
+        <p class="footer-text">Puedes cerrar esta ventana.</p>
+    </div>
+</body>
+</html>
