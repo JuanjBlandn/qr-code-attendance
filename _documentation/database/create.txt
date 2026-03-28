@@ -1,8 +1,7 @@
 -- Almacenar estudiantes
 CREATE TABLE estudiantes(
     id SERIAL PRIMARY KEY,
-    nombre_completo VARCHAR(150) NOT NULL UNIQUE,
-    codigo_est VARCHAR(50) NOT NULL UNIQUE
+    nombre_completo VARCHAR(150) NOT NULL UNIQUE
 );
 
 
@@ -20,7 +19,9 @@ CREATE TABLE materias(
 CREATE TABLE inscripciones(
     estudiante_id INTEGER NOT NULL REFERENCES estudiantes(id),
     materia_id INTEGER NOT NULL REFERENCES materias(id),
-    PRIMARY KEY (estudiante_id, materia_id) -- Un estudiante solo está inscrito una vez en una materia/grupo
+    codigo_est VARCHAR(50) NOT NULL,
+    PRIMARY KEY (estudiante_id, materia_id), -- Un estudiante solo está inscrito una vez en una materia/grupo
+    UNIQUE(materia_id, codigo_est) -- El codigo puede repetirse en otras materias
 );
 
 

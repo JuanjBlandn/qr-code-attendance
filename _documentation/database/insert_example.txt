@@ -1,9 +1,9 @@
 -- Insertar estudiantes
-INSERT INTO estudiantes (nombre_completo, codigo_est) VALUES
-('Juan José Blandón Castrillón', 'EST-001'),
-('Miguel Ángel Rodríguez Isaza', 'EST-002'),
-('Valentina Herrera Pérez', 'EST-003'),
-('Daniel Alejandro Valencia Rincón', 'EST-004');
+INSERT INTO estudiantes (nombre_completo) VALUES
+('Juan José Blandón Castrillón'),
+('Miguel Ángel Rodríguez Isaza'),
+('Valentina Herrera Pérez'),
+('Daniel Alejandro Valencia Rincón');
 
 -- Insertar materias
 INSERT INTO materias (nombre_materia, codigo_materia, grupo) VALUES
@@ -12,9 +12,9 @@ INSERT INTO materias (nombre_materia, codigo_materia, grupo) VALUES
 ('Metodologías Ágiles (Línea Prof. III)', 'ISLPE06', 'G1');
 
 -- Inscribir a los estudiantes en las materias
--- (Asumimos que todos están en todas las materias)
-INSERT INTO inscripciones (estudiante_id, materia_id) VALUES
-(1, 1), (1, 2), (1, 3),
-(2, 1), (2, 2), (2, 3),
-(3, 1), (3, 2), (3, 3),
-(4, 1), (4, 2), (4, 3);
+-- codigo_est ahora depende de la inscripcion (estudiante + materia)
+INSERT INTO inscripciones (estudiante_id, materia_id, codigo_est) VALUES
+(1, 1, 'EST-001'), (1, 2, 'EST-002'), (1, 3, 'EST-003'),
+(2, 1, 'EST-002'), (2, 2, 'EST-001'), (2, 3, 'EST-004'),
+(3, 1, 'EST-003'), (3, 2, 'EST-004'), (3, 3, 'EST-001'),
+(4, 1, 'EST-004'), (4, 2, 'EST-003'), (4, 3, 'EST-002');

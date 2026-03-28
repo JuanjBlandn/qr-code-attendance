@@ -149,8 +149,18 @@ class ExportService:
 
     @staticmethod
     def get_filename_from_data(attendance_data: dict) -> str:
-        """Genera nombre de archivo basado en los datos de la sesión."""
+        """Genera nombre de archivo basado en la fecha de la sesión QR."""
         materia = attendance_data.get("materia_codigo", "Asistencia")
         grupo = attendance_data.get("grupo", "General")
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        return f"Asistencia_{materia}_G{grupo}_{timestamp}.xlsx"
+        
+        # Usar la fecha de sesión (fecha del primer registro)
+        session_date_str = attendance_data.get("session_date", "")
+        session_dt = ExportService._to_colombia_datetime(session_date_str)
+        
+        if session_dt:
+            # Formato legible: YYYY-MM-DD_HH-MM-SS
+            fecha_hora = session_dt.strftime("%Y-%m-%d_%H-%M-%S")
+        else:
+            fecha_hora = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        
+        return f"Asistencia_{materia}_G{grupo}_{fecha_hora}.xlsx"

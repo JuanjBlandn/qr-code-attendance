@@ -55,10 +55,12 @@ class AttendanceRepository:
     def record_attendance(self, session_id: str, student_id: int, materia_id: int, ip_address: str):
         """
         Registra una asistencia exitosa en la base de datos.
+        Cada estudiante queda registrado con la hora en que presiona el botón (no la hora del QR).
+        La conversión a hora de Colombia (UTC-5) se realiza al mostrar en el Excel.
         """
         query = text("""
-            INSERT INTO asistencias (session_id, estudiante_id, materia_id, ip_address)
-            VALUES (:sid, :eid, :mid, :ip)
+            INSERT INTO asistencias (session_id, estudiante_id, materia_id, timestamp, ip_address)
+            VALUES (:sid, :eid, :mid, datetime('now'), :ip)
         """)
         self.db.execute(query, {"sid": session_id, "eid": student_id, "mid": materia_id, "ip": ip_address})
         self.db.commit()

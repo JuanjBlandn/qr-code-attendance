@@ -20,7 +20,7 @@ call venv\Scripts\activate.bat
 
 REM Inicializar BD
 echo [1/2] Inicializando base de datos...
-python init_db.py
+python scripts/init_db.py
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: No se pudo inicializar la BD.
     pause
